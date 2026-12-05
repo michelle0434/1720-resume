@@ -1,0 +1,49 @@
+@media screen and (min-width: 65rem) {
+
+  /* ==========================================
+     Two columns: nav on the left, page on the right
+     ========================================== */
+  body {
+    display: grid;
+    grid-template-columns: 200px auto;
+  }
+
+  /* ==========================================
+     Navigation (left side, always in view)
+     ========================================== */
+  nav {
+    grid-row: 1 / span 2;
+    position: fixed;
+    width: 200px;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+
+    & ul {
+      flex-direction: column;
+      width: 100%;
+    }
+
+    & a {
+      justify-content: flex-end;
+      padding: 0.8rem 1.2rem;
+      border-bottom: 1px dashed var(--white-30);
+    }
+  }
+
+  main,
+  footer {
+    grid-column: 2;
+  }
+
+  article {
+    padding: 2rem;
+  }
+
+  /* ==========================================
+     Cards (3 columns)
+     ========================================== */
+  .cards {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}

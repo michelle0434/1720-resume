@@ -1,0 +1,293 @@
+/* ==========================================
+   Color scheme (one color for each section)
+   ========================================== */
+:root {
+  --color-about: #f8b8d0;
+  --color-education: #8dd2dd;
+  --color-goals: #d9e4ff;
+  --color-tech: #cfebb6;
+  --color-work: #fcc9b5;
+  --color-contact: #f194b8;
+  --color-ink: #1a1a1a;
+  --color-nav: #111111;
+
+  /* See-through whites for cards, the form and nav states */
+  --white-10: rgba(255, 255, 255, 0.1);
+  --white-20: rgba(255, 255, 255, 0.2);
+  --white-30: rgba(255, 255, 255, 0.3);
+  --white-40: rgba(255, 255, 255, 0.4);
+  --white-50: rgba(255, 255, 255, 0.5);
+  --white-60: rgba(255, 255, 255, 0.6);
+  --white-70: rgba(255, 255, 255, 0.7);
+  --white-80: rgba(255, 255, 255, 0.8);
+  --white-90: rgba(255, 255, 255, 0.9);
+}
+
+/* ==========================================
+   Smooth scrolling between sections
+   ========================================== */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ==========================================
+   Border box
+   ========================================== */
+* {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   Body
+   ========================================== */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-ink);
+  background-color: var(--color-nav);
+}
+
+h1,
+h2,
+h3,
+nav span {
+  font-family: "Handjet", sans-serif;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+/* ==========================================
+   Navigation (icons only, sticky at the top)
+   ========================================== */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--color-nav);
+
+  & ul {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+  }
+
+  & li {
+    width: 100%;
+  }
+
+  & a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.7rem 0;
+    color: #ffffff;
+    text-decoration: none;
+  }
+
+  & a:hover {
+    background-color: var(--white-20);
+  }
+
+  & img {
+    width: 25px;
+    height: auto;
+  }
+
+  & span {
+    display: none;
+  }
+
+  /* Wayfinding (the intersection observer moves this class) */
+  & li.active a {
+    background-color: var(--white-40);
+  }
+}
+
+/* ==========================================
+   Sections
+   ========================================== */
+article {
+  min-height: 100vh;
+  padding: 60px 1rem 2rem;
+}
+
+#about {
+  background-color: var(--color-about);
+}
+
+#education {
+  background-color: var(--color-education);
+}
+
+#goals {
+  background-color: var(--color-goals);
+}
+
+#tech {
+  background-color: var(--color-tech);
+}
+
+#work {
+  background-color: var(--color-work);
+}
+
+#contact {
+  background-color: var(--color-contact);
+}
+
+h1 {
+  font-size: 3.5rem;
+  line-height: 1;
+}
+
+h2 {
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-size: 1.8rem;
+}
+
+p {
+  line-height: 1.5;
+  margin-bottom: 0.8rem;
+}
+
+.logo {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.me {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* ==========================================
+   Cards (1 column on small)
+   ========================================== */
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+
+  & section {
+    padding: 1rem;
+    border: 1px solid var(--white-80);
+    border-radius: 12px;
+    background-color: var(--white-50);
+    text-align: center;
+  }
+
+  & img {
+    display: block;
+    margin: 0.6rem auto;
+  }
+
+  & a {
+    display: inline-block;
+    padding: 0.5rem 1.2rem;
+    border-radius: 2rem;
+    color: #ffffff;
+    background-color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  & a:hover {
+    background-color: #00b4c5;
+  }
+}
+
+/* ==========================================
+   Contact form
+   ========================================== */
+.contact-form {
+  max-width: 30rem;
+
+  & label {
+    display: block;
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+
+  & input,
+  & textarea {
+    display: block;
+    width: 100%;
+    margin-top: 0.3rem;
+    padding: 0.6rem;
+    border: 1px solid var(--white-90);
+    border-radius: 6px;
+    font-family: inherit;
+    background-color: var(--white-50);
+  }
+
+  & button {
+    padding: 0.6rem 1.5rem;
+    border: none;
+    border-radius: 2rem;
+    font-weight: 700;
+    color: #ffffff;
+    background-color: var(--color-ink);
+    cursor: pointer;
+  }
+
+  & button:hover {
+    background-color: #00b4c5;
+  }
+}
+
+.email {
+  margin-top: 1.5rem;
+  font-weight: 700;
+
+  & a {
+    color: var(--color-ink);
+  }
+}
+
+/* ==========================================
+   Social media icons
+   ========================================== */
+.social {
+  display: flex;
+  justify-content: center;
+  column-gap: 8px;
+
+  & img {
+    display: block;
+    width: 22px;
+    height: 22px;
+  }
+
+  & a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 99px;
+    background-color: rgba(255, 255, 255, 0.85);
+  }
+}
+
+/* ==========================================
+   Footer
+   ========================================== */
+footer {
+  padding: 1rem 0;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #ffffff;
+  background-color: var(--color-nav);
+}

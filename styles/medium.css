@@ -1,0 +1,21 @@
+@media screen and (min-width: 48rem) {
+
+  /* ==========================================
+     Navigation (words only)
+     ========================================== */
+  nav img {
+    display: none;
+  }
+
+  nav span {
+    display: block;
+    font-size: 1.3rem;
+  }
+
+  /* ==========================================
+     Cards (2 columns)
+     ========================================== */
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
